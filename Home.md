@@ -2,7 +2,7 @@ Welcome to the 5GTrial wiki!
 
 There are two different implementations of the 5GC and RAN 
 
-1. Open5GS and UERANSIM 
+1. Open5Gs and UERANSIM 
 2. OpenAirInterface(OAI)
 
 Both of the above were tested on 2 Ubuntu 22.04 LTS x86_64 Desktops
