@@ -13,3 +13,6 @@ The terminal screenshot of the successful ping is shown below
 ## File transfer
 
 Transferred a text file from the UE to an external device.
+
+![file_transfer](https://github.com/mhradhika/5GTrial/assets/107171044/22ff3879-7e06-4c55-85ff-f0f8090e3dd9)
+
