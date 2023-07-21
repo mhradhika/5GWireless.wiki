@@ -38,7 +38,30 @@ To generate the configuration files run the command
 
 Now go to the /root/.config/srsran folder where 3 files have to be edited.
 
+## 1) ue.conf
 
+Go to the [rf] settings and uncomment the device_name and the device_args field and set it to the following
+
+`device_name = zmq`
+
+`device_args = tx_port0=tcp://*:2001,rx_port0=tcp://localhost:2000,tx_port1=tcp://*:2101,rx_port1=tcp://localhost:2100,id=ue,base_srate=23.04e6
+`
+
+Go to the [gw] settings and set the netns field to
+
+`netns = ue1`
+
+To enable the 5G NR capabilities go to the [rat.nr] settings and set the bands and nof_carriers field
+
+`bands = 3,78`
+
+`nof_carriers = 1`
+
+To create a 5G-NSA network go to the [rrc] settings and set the release field 
+
+`release = 15`
+
+## 2) enb.conf
 
 # Testing
 # Troubleshooting
