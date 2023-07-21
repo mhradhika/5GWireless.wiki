@@ -12,9 +12,34 @@ Now clone the srsRAN_4G from github using the command
 
 `git clone https://github.com/srsRAN/srsRAN_4G.git`
 
+You will now see a new srsRAN_4G folder in your current working directory. Enter the folder using
 
+`cd srsRAN_4G` and then create a new folder build using the command
+
+`mkdir build` 
+
+Enter the build folder using `cd build` and execute the command
+
+`cmake ../`
+
+and make sure that the line 
+
+`-- Found libZEROMQ: /usr/local/include, /usr/local/lib/libzmq.so` has appeared in the terminal
+
+To build use the command
+
+`make`
 
 # Configuration
+
+To generate the configuration files run the command
+
+`sudo ./srsRAN_4G_install_configs.sh`
+
+Now go to the /root/.config/srsran folder where 3 files have to be edited.
+
+
+
 # Testing
 # Troubleshooting
 # Refenceces
