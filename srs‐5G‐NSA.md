@@ -32,6 +32,10 @@ To build use the command
 
 # Configuration
 
+Since we implement srsRAN-4G-NSA on a single machine to simulate the UE we have to create a new [network namespace](https://manpages.ubuntu.com/manpages/focal/en/man8/ip-netns.8.html) called ue1 using the command
+
+`sudo ip nentns add ue1`
+
 To generate the configuration files run the command
 
 `sudo ./srsRAN_4G_install_configs.sh`
@@ -63,6 +67,68 @@ To create a 5G-NSA network go to the [rrc] settings and set the release field
 
 ## 2) enb.conf
 
+Go to the [rf] settings and uncomment the device_name and the device_args field and set it to the following
+
+`device_name = zmq`
+
+`device_args = fail_on_disconnect=true,tx_port0=tcp://*:2000,rx_port0=tcp://localhost:2001,tx_port1=tcp://*:2100,rx_port1=tcp://localhost:2101,id=enb,base_srate=23.04e6`
+
+## 3) rrc.conf
+To the end of this file add the nr_cell_list
+
+```
+nr_cell_list =
+(
+   {
+    rf_port = 1;
+    cell_id = 0x02;
+    tac = 0x0007;
+    pci = 500;
+    root_seq_idx = 204;
+
+    // TDD:
+    //dl_arfcn = 634240;
+    //band = 78;
+
+    // FDD:
+    dl_arfcn = 368500;
+    band = 3;
+  }
+);
+```
+
+
 # Testing
+
+First run the EPC using the command
+
+`sudo srsepc`
+
+then run the eNB using the command
+
+`sudo srsenb`
+
+and finally run the UE using the command
+
+`sudo srsue`
+
+Check whether the tun_srsue interface exists in your ue1 network namespace using the command
+
+`sudo ip netns exec ue1 ifconfig`
+
+To connect to the internet from this network namespace first in the host machine masquerade the interface that connects to the internet using the command
+
+`sudo ./srsepc_if_masq.sh <interface>`
+
+Note that `<interface>` is the name of your ethernet interface(Eg- ens33,enp1s0 etc) or any interface you use to connect to the internet
+
+Then add ip route in your ue1 namespace to pass all the traffic through the epc using the command
+
+`sudo ip netns exec ue1 ip route add default via 172.16.0.1 dev tun_srsue`
+
+ping google from your ue1 namespace using the command
+
+`sudo ip netns exec ue1 ping 8.8.8.8`
+
 # Troubleshooting
 # Refenceces
