@@ -1,3 +1,11 @@
+# srsRAN-5G-NSA architecture
+
+<img width="960" alt="Screenshot 2023-07-24 082635" src="https://github.com/mhradhika/5GTrial/assets/112763290/032f8c9d-097f-4d15-805a-60bf6b37a8e3">
+
+<img width="960" alt="Screenshot 2023-07-24 082642" src="https://github.com/mhradhika/5GTrial/assets/112763290/8696a2c8-9dfc-42fc-8080-230388b7b552">
+
+# Get started
+
 This page deals with the implementation of srsRAN-5G-NSA. This has been implemented on a single Ubuntu(22.04 LTS) system.
 
 Note that because of the lack of hardware support , we use ZMQ which can be installed by following the steps mentioned in **Installations** or with the help of the official installation guide you can can find [here](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/zeromq/source/index.html#zeromq-appnote)
@@ -130,5 +138,9 @@ ping google from your ue1 namespace using the command
 
 `sudo ip netns exec ue1 ping 8.8.8.8`
 
-# Troubleshooting
 # Refenceces
+
+https://docs.srsran.com/projects/4g/en/latest/app_notes/source/5g_nsa_zmq/source/index.html
+
+https://docs.srsran.com/projects/4g/en/latest/app_notes/source/zeromq/source/index.html#zeromq-appnote
+
