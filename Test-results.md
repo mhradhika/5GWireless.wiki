@@ -1,6 +1,6 @@
-# 1)Open5GS/UERANSIM
+# 1. Open5GS/UERANSIM
 
-## 1)Ping test
+## 1) Ping test
 
 To test the 5g core network setup, ping google.com using
 
@@ -10,19 +10,19 @@ The terminal screenshot of the successful ping is shown below
 
 ![Screenshot from 2023-07-07 11-50-18](https://github.com/mhradhika/5GTrial/assets/112763290/51b77e1c-1598-462d-9b1b-bf17676cc0d5)
 
-## 2)File transfer
+## 2) File transfer
 
 Transferred a text file from the UE to an external device.
 
 ![file_transfer](https://github.com/mhradhika/5GTrial/assets/107171044/22ff3879-7e06-4c55-85ff-f0f8090e3dd9)
 
-## 3) Video streaming
+## 2) Video streaming
 
-# OpenAirInterface
+# 2. OpenAirInterface
 
-## Ping test
+## 1) Ping test
 
-Check internet connectivity through ue.
+#### Check internet connectivity through ue.
 
 `$ docker exec -it rfsim5g-oai-nr-ue /bin/bash`
 ```
@@ -59,7 +59,7 @@ PING 192.168.72.135 (192.168.72.135) from 12.1.1.3 oaitun_ue1: 56(84) bytes of d
 2 packets transmitted, 2 received, 0% packet loss, time 1002ms
 rtt min/avg/max/mdev = 8.127/8.973/9.820/0.846 ms
 ```
-## File transfer 
+## 2) File transfer 
 
 The file transfer will be done from the docker container to a remote machine connected by LAN using `scp`
 
@@ -87,7 +87,7 @@ Run the following command on the remote machine or system receiving the file.
 
 [File Transfer](https://github.com/mhradhika/5GTrial/assets/107171044/0e42f7e9-c0cc-41f1-a05a-9a6f96e4ae7e)
 
-## Video streaming
+## 3) Video streaming
 
 The video present in the `oai-nr-ue` container is broadcasted and the host machine streams it.
 
@@ -107,3 +107,7 @@ The video present in the `oai-nr-ue` container is broadcasted and the host machi
 
  
 [Video streaming](https://github.com/mhradhika/5GTrial/assets/107171044/2de96b1d-92d6-4b22-b1c0-95cefc49efab)
+
+# 3. srs5G NSA
+## 1) Ping test
+## 2) File transfer
