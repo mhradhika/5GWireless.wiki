@@ -112,17 +112,26 @@ First run the EPC using the command
 
 `sudo srsepc`
 
+![Screenshot from 2023-07-26 13-33-04](https://github.com/mhradhika/5GTrial/assets/112763290/93300b5e-2124-42d4-a6e0-f4ba4e9f7ce0)
+
 then run the eNB using the command
 
 `sudo srsenb`
+
+![Screenshot from 2023-07-26 13-33-32](https://github.com/mhradhika/5GTrial/assets/112763290/55425115-73a1-436c-ad8c-6bd3693016c9)
+
 
 and finally run the UE using the command
 
 `sudo srsue`
 
+![Screenshot from 2023-07-26 13-33-56](https://github.com/mhradhika/5GTrial/assets/112763290/5e3aaacc-63b6-4c7c-8eb6-26972b0f555c)
+
 Check whether the tun_srsue interface exists in your ue1 network namespace using the command
 
 `sudo ip netns exec ue1 ifconfig`
+
+![Screenshot from 2023-07-26 13-37-44](https://github.com/mhradhika/5GTrial/assets/112763290/1ad9a500-fd07-409f-a18a-cf791f8505d9)
 
 To connect to the internet from this network namespace first in the host machine masquerade the interface that connects to the internet using the command
 
