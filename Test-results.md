@@ -110,4 +110,23 @@ The video present in the `oai-nr-ue` container is broadcasted and the host machi
 
 # 3. srs5G NSA
 ## 1) Ping test
+First masquerade the interface which connects to the internet using the setup_namespace.sh file which can be found in the `/srsRAN_4G/srsepc` folder and running the command
+
+`sudo ./setup_namespace.sh <interface_name>`
+
+where <interface_name> is the interface which connects to the internet.
+
+Also make sure that the default gateway has been set using the command
+
+`sudo ip netns exec ue1 ip route add default via 172.16.0.1 dev tun_srsue`
+
+Then run the command 
+
+`sudo ip netns exec ue1 ping 8.8.8.8`
+
+On successful ping test the output expected is shown below
+
+![Screenshot from 2023-07-26 13-39-14](https://github.com/mhradhika/5GTrial/assets/112763290/227b0649-f648-4e62-9c59-274fcef0eaba)
+
+
 ## 2) File transfer
