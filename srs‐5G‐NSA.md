@@ -110,20 +110,26 @@ nr_cell_list =
 
 First run the EPC using the command
 
-`sudo srsepc`
+`sudo srsepc` 
+
+the output must look like
 
 ![Screenshot from 2023-07-26 13-33-04](https://github.com/mhradhika/5GTrial/assets/112763290/93300b5e-2124-42d4-a6e0-f4ba4e9f7ce0)
 
 then run the eNB using the command
 
-`sudo srsenb`
+`sudo srsenb` 
+
+the output must look like
 
 ![Screenshot from 2023-07-26 13-33-32](https://github.com/mhradhika/5GTrial/assets/112763290/55425115-73a1-436c-ad8c-6bd3693016c9)
 
 
 and finally run the UE using the command
 
-`sudo srsue`
+`sudo srsue` 
+
+the output must look like
 
 ![Screenshot from 2023-07-26 13-33-56](https://github.com/mhradhika/5GTrial/assets/112763290/5e3aaacc-63b6-4c7c-8eb6-26972b0f555c)
 
