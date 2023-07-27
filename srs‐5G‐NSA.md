@@ -153,7 +153,7 @@ ping google from your ue1 namespace using the command
 
 `sudo ip netns exec ue1 ping 8.8.8.8`
 
-# Refenceces
+# References
 
 https://docs.srsran.com/projects/4g/en/latest/app_notes/source/5g_nsa_zmq/source/index.html
 
