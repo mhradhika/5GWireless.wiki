@@ -11,4 +11,4 @@ with the following hardware:
 * **Kernel:** 5.19.0-46-generic
 * **CPU:** Intel i7-7700 (8) @ 4.200GHz
 * **GPU:** Intel HD Graphics 630
-* **Memory:** 16GB
+* **Memory:** 32GB
