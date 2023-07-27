@@ -14,9 +14,15 @@ The terminal screenshot of the successful ping is shown below
 
 Transferred a text file from the UE to an external device.
 
+The python code used can be found [here](https://github.com/mhradhika/5GTrial) 
+
 ![file_transfer](https://github.com/mhradhika/5GTrial/assets/107171044/22ff3879-7e06-4c55-85ff-f0f8090e3dd9)
 
-## 2) Video streaming
+## 3) Video streaming
+
+The code used for the server and client can be found in the [main repo](https://github.com/mhradhika/5GTrial)
+
+The complete test results including video streaming can be found [here](https://youtu.be/GMj-lgj2PIM)
 
 # 2. OpenAirInterface
 
@@ -69,7 +75,7 @@ The file transfer will be done from the docker container to a remote machine con
 
 Run the following command on the remote machine or system receiving the file.
 
-`sudo ip route add 12.1.1.0/24 via <host_machine_ip>`
+`$ sudo ip route add 12.1.1.0/24 via <host_machine_ip>`
 
 #### Installing required packages in the `oai-nr-ue` container
 
@@ -103,7 +109,7 @@ The video present in the `oai-nr-ue` container is broadcasted and the host machi
 
 `root@c9ae80ea604e:/opt/oai-nr-ue# ffmpeg -i <path_to_video_file> -c:v libx264 -preset ultrafast -tune zerolatency -vf format=yuv420p -f mpegts - | nc -l -p 1234 -s <sender_interface_ip>`
 
-`nc <sender_ip> 1234 | ffplay -i -`
+`$ nc <sender_ip> 1234 | ffplay -i -`
 
  
 [Video streaming](https://github.com/mhradhika/5GTrial/assets/107171044/2de96b1d-92d6-4b22-b1c0-95cefc49efab)
@@ -112,17 +118,17 @@ The video present in the `oai-nr-ue` container is broadcasted and the host machi
 ## 1) Ping test
 First masquerade the interface which connects to the internet using the setup_namespace.sh file which can be found in the `/srsRAN_4G/srsepc` folder and running the command
 
-`sudo ./setup_namespace.sh <interface_name>`
+`$ sudo ./setup_namespace.sh <interface_name>`
 
 where <interface_name> is the interface which connects to the internet.
 
 Also make sure that the default gateway has been set using the command
 
-`sudo ip netns exec ue1 ip route add default via 172.16.0.1 dev tun_srsue`
+`$ sudo ip netns exec ue1 ip route add default via 172.16.0.1 dev tun_srsue`
 
 Then run the command 
 
-`sudo ip netns exec ue1 ping 8.8.8.8`
+`$ sudo ip netns exec ue1 ping 8.8.8.8`
 
 On successful ping test the output expected is shown below
 
