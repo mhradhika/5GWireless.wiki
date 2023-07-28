@@ -1,8 +1,8 @@
 # srsRAN-5G-NSA architecture
 
-<img width="960" alt="Screenshot 2023-07-24 082635" src="https://github.com/mhradhika/5GTrial/assets/112763290/032f8c9d-097f-4d15-805a-60bf6b37a8e3">
+<img width = "960" alt = "srs 1" src = "https://github.com/mhradhika/5GTrial/assets/138654335/5f1fd69d-c1c3-4559-b93e-fcfb538c63dc">
 
-<img width="960" alt="Screenshot 2023-07-24 082642" src="https://github.com/mhradhika/5GTrial/assets/112763290/8696a2c8-9dfc-42fc-8080-230388b7b552">
+<img width="960" alt="srs 2" src="https://github.com/mhradhika/5GTrial/assets/138654335/79344ff2-c1c1-4c34-a75d-e43f611c1bf9">
 
 # Get started
 
