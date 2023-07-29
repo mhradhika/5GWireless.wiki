@@ -136,3 +136,5 @@ On successful ping test the output expected is shown below
 
 
 ## 2) File transfer
+
+Since the implementation is done on a single system, the files are transferred through the network namespace ue1 using the command 
