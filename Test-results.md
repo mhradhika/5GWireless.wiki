@@ -138,3 +138,18 @@ On successful ping test the output expected is shown below
 ## 2) File transfer
 
 Since the implementation is done on a single system, the files are transferred through the network namespace ue1 using the command 
+
+`sudo ip netns exec ue1 scp -o /path/to/file "BindAddress=<address_of_interface>" <username>@<ip_addr>:/path/in/remote/machine`
+
+The file transfer can be seen in the videos of the sender and receiver present below.
+
+### srs_sender
+
+[srs_file_sender.webm](https://github.com/mhradhika/5GTrial/assets/112763290/60c0c415-6da8-4631-854f-a4b8d017ba27)
+
+### srs_receiver
+
+[srs_file_receive.webm](https://github.com/mhradhika/5GTrial/assets/112763290/61142e98-164e-48ad-8a62-a195238d866a)
+
+
+
