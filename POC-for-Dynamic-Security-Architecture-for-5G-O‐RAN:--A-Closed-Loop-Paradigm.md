@@ -164,6 +164,7 @@ sudo ip netns exec ue1 route -n
 
 ## Multi-UE:
  - Follow the instructions here: [Multi UE Emulation with srsRAN](https://docs.srsran.com/projects/project/en/latest/tutorials/source/srsUE/source/index.html#multi-ue-emulation) for making changes and running ṭhe core, gNB and UEs.
+ - Download this into `/usr/bin` : [`multi_ue_scenario.py`](https://github.com/joelrenjith/srsran_srsue_setup/blob/main/srsRAN/multi_ue_scenario.py)
  - For GNU Companion, run the following command. (Note that only after running this will the UEs connect to the core).
 
    ```
@@ -183,7 +184,7 @@ sudo ip netns exec ue1 route -n
 - This will setup the LFE and HLDE as two containers and the connections to the existing architecture will also be done here.
    - `docker_ran` (subnet : `10.53.1.0`) is the docker network for srsRAN and Open5Gs. The LFE is connected to this network. 
    - `packetHighway` (subnet : `10.53.2.0`) is the docker network connecting the LFE and HLDE. Both LFE and HLDE are connected to this network.
-- Now run `gateways.sh` given here in the host to setup the routing for the overall architetcure. All traffic going from RAN to CORE will pass through LFE. (This also conatins the normal gateway commands for the srsRAN setup.)
+- Now run [`gateways.sh`](https://github.com/joelrenjith/srsran_srsue_setup/blob/main/gateways.sh) given here in the host to setup the routing for the overall architetcure. All traffic going from RAN to CORE will pass through LFE. (This also conatins the normal gateway commands for the srsRAN setup.)
 - Test the UE connections once more.(Incase it inst wokring, just open another terminal and open a shell into the LFE container).
    
 ## PulledPork:
