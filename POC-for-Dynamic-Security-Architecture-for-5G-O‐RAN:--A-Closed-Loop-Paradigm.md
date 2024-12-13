@@ -1,3 +1,6 @@
+# srsRAN
+
+We will be using the [ZeroMQ based setup of srsRAN gNB with srsUE](https://docs.srsran.com/projects/project/en/latest/tutorials/source/srsUE/source/index.html#zeromq-based-setup)
 
 Enable IP Forwarding so that UE traffic sent to internet:
  - Here `IFNAME` is the interface in the host that connects to the internet.
@@ -170,7 +173,7 @@ sudo ip netns exec ue1 route -n
   
  - Do the UE DNS Config for the UEs as we did in the [previous section](https://github.com/joelrenjith/srsran_srsue_setup/blob/main/README.md#sending-user-traffic-to-core).
 
-## LFE Injection and HLDE Connection:
+# LFE Injection and HLDE Connection:
 - Download the docker_compose.yml provided here into your host and run the following command:
   
   ```
@@ -204,7 +207,7 @@ sudo ip netns exec ue1 route -n
   
  - Run pulled pork and snort as specified in [PulledPork3 Setup](https://github.com/shirkdog/pulledpork3)
 
-## Runnig the entire setup:
+# Runnig the entire setup:
  - Open a new terminal and open a shell into the HLDE container.
    - Run the following commands command to setup the server for pulledpork to pull rules
 
