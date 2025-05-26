@@ -6,7 +6,7 @@ There are different implementations of the 5GC and RAN
 2. [OpenAirInterface](https://github.com/mhradhika/5GTrial/wiki/2.OpenAirInterface)
 3. [srs-5GNSA](https://github.com/mhradhika/5GTrial/wiki/srs%E2%80%905G%E2%80%90NSA)
 4. [Free5GC and UERANSIM](https://github.com/mhradhika/5GTrial/wiki/4.Free5gc-and-UERANSIM)
-5. [Open5GS Core with srsRAN ZMQ Multi-Host Setup](https://github.com/mhradhika/5GTrial/wiki/5.Open5GS-srsRAN-ZMQ-MultiHost)
+5. [Open5GS Core with srsRAN ZMQ Multi-Host Setup](https://github.com/mhradhika/5GTrial/wiki/5.Open5GS%E2%80%90srsRAN%E2%80%90ZMQ%E2%80%90MultiHost.md)
 
 All of the above were tested on 2 Ubuntu 22.04(jammy) LTS x86_64 Desktops
 with the following hardware:
