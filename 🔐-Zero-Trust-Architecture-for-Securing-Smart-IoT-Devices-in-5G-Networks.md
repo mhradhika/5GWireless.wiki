@@ -156,3 +156,53 @@ Note
 - Keycloak must be reachable by Raspberry Pi (use local IP).
 
 - Ensure ueransim and Open5GS are correctly configured with matching PLMN.
+---
+## Potential Issues
+
+Below are some common issues you might encounter during setup or execution, along with suggestions for resolving them.
+
+---
+
+### 1. UERANSIM Fails to Connect to Open5GS
+
+- **Cause:** Mismatch in PLMN settings (MCC/MNC) between UERANSIM and Open5GS.
+- **Solution:** Ensure both use the same values (e.g., `208/93`) and that the UE is properly registered in the Open5GS subscriber database.
+
+---
+
+### 2. Keycloak Token Authentication Fails
+
+- **Cause:** Invalid client credentials or wrong realm URL.
+- **Solution:** Verify the client ID, secret, and token endpoint URL. Ensure the client has "Service Accounts" enabled.
+
+---
+
+### 3. ESP32 Not Detected by Flask Serial Reader
+
+- **Cause:** Incorrect serial port (e.g., `/dev/ttyUSB0` not matching actual port).
+- **Solution:** Use `ls /dev/tty*` to find the correct port. Update Flask code accordingly.
+
+---
+
+### 4. Encrypted UDP Packets Not Received
+
+- **Cause:** Firewall blocking UDP port or IP mismatch.
+- **Solution:** Allow the correct UDP port (e.g., 5005) in the firewall. Confirm IPs between sender and receiver are correct.
+
+---
+
+### 5. Decryption or Token Verification Fails
+
+- **Cause:** RSA key mismatch or expired token.
+- **Solution:** Ensure the receiver has the correct private key. Implement token refresh logic if required.
+
+---
+
+### 6. Dashboard Not Loading
+
+- **Cause:** Flask app not running or bound to wrong host.
+- **Solution:** Make sure the Flask app is running and accessible via `0.0.0.0` or correct IP.
+
+---
+
+If you encounter new issues not listed here, feel free to [open an issue](https://github.com/your-repo/issues) on GitHub.
