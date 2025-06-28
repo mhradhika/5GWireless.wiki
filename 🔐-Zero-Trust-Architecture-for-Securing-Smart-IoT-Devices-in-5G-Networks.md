@@ -151,8 +151,6 @@ Displays:
 
 Note
 
-Notes
-
 - All components must be on the same local network.
 
 - Keycloak must be reachable by Raspberry Pi (use local IP).
