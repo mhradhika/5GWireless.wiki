@@ -55,7 +55,7 @@ make
 
 ---
 
-#### Run Flask Authenticator
+### Run Flask Authenticator
 ```bash
 cd /home/isfcr/server/authenticator
 pip install -r requirements.txt
