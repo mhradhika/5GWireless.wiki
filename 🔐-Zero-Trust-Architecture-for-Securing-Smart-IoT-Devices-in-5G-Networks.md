@@ -1,4 +1,3 @@
-# 🔐 Zero Trust Architecture for Securing Smart IoT Devices in 5G Networks
 
 This project showcases a **Zero Trust-based security framework** for Smart IoT devices operating in **5G network environments**. It emphasizes **continuous authentication**, **lightweight hybrid encryption**, and **real-time monitoring** — all integrated into a simulated 5G core using **Open5GS** and **UERANSIM**.
 
