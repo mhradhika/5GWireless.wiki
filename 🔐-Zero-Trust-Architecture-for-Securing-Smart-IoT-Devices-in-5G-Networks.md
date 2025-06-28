@@ -3,7 +3,7 @@ This project showcases a **Zero Trust-based security framework** for Smart IoT d
 
 ---
 
-## ⚙️ System Overview
+## System Overview
 
 **Tech Stack**:
 -  **ESP32** – Collects sensor data
@@ -15,7 +15,7 @@ This project showcases a **Zero Trust-based security framework** for Smart IoT d
 
 ---
 
-## 🔐 Security Architecture
+## Security Architecture
 
 - **Zero Trust Principle**: No device is trusted by default. Each session requires re-authentication.
 - **OAuth 2.0 with Keycloak**: Devices use access tokens to communicate securely.
