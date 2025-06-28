@@ -25,3 +25,31 @@ This project showcases a **Zero Trust-based security framework** for Smart IoT d
   - ChaCha20-Poly1305 for authenticated, fast, symmetric encryption
 
 ---
+
+## 🛠️ Setup Instructions
+
+This section provides step-by-step guidance to set up and run the complete system.
+
+---
+
+### 🔌 1. ESP32 Setup (IoT Device)
+
+- Connect sensors (e.g., DHT11, ultrasonic, etc.) to the ESP32.
+- Flash firmware that reads sensor values and sends them over the serial port.
+
+> 📍 **Note**: Ensure baud rate (e.g., 115200) matches the Flask serial reader.
+
+---
+
+### 🧠 2. Raspberry Pi Setup (User Equipment / UE)
+
+- **Install Ubuntu / Raspberry Pi OS**
+- **Connect to your local network (same as Open5GS Core)**
+
+#### 🔧 Install UERANSIM:
+```bash
+git clone https://github.com/aligungr/UERANSIM.git
+cd UERANSIM
+make
+
+---
