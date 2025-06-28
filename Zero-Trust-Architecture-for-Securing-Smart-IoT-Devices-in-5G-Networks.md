@@ -51,5 +51,6 @@ This section provides step-by-step guidance to set up and run the complete syste
 git clone https://github.com/aligungr/UERANSIM.git
 cd UERANSIM
 make
+```
 
 ---
