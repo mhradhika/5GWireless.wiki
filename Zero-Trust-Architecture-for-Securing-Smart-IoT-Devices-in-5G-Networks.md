@@ -55,7 +55,7 @@ Before setting up the system, ensure the following hardware, software, and confi
 Install required libraries:
 ```bash
 pip install flask pyserial requests cryptography
-
+```
 ---
 ## 🛠️ Setup Instructions
 
