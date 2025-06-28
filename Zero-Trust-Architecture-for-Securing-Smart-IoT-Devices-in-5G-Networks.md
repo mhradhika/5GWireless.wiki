@@ -55,7 +55,7 @@ make
 
 ---
 
-### Run Flask Authenticator
+#### Run Flask Authenticator
 ```bash
 cd /home/isfcr/server/authenticator
 pip install -r requirements.txt
@@ -74,7 +74,7 @@ This server:
 
 ---
 
-#### 3. Core-PC Setup
+### 3. Core-PC Setup
 
 - Setup Open5gs and Configure yaml files for AMF, SMF, and UPF
 
@@ -84,5 +84,47 @@ cd /home/isfcr/server/receiver
 pip install -r requirements.txt
 python3 receiver.py
 ```
+---
 
+### 4. Dashboard Setup (Optional)
+```bash
+cd /home/isfcr/server/dashboard
+python3 dashboard.py
+```
+- Open in browser: http://<core-pc-ip>:5000
 
+Displays:
+
+- Authenticated sensor data
+
+- Connection status
+
+- Optional logging or alerts
+
+---
+
+###  5. Testing
+
+- Boot ESP32 → should begin sending sensor data.
+
+*Confirm:*
+
+- Raspberry Pi is connected to 5G via UERANSIM
+
+- Authenticator sends encrypted data
+
+- Receiver decrypts and verifies tokens
+
+- Dashboard shows live data
+
+---
+
+Note
+
+Notes
+
+- All components must be on the same local network.
+
+- Keycloak must be reachable by Raspberry Pi (use local IP).
+
+- Ensure ueransim and Open5GS are correctly configured with matching PLMN.
