@@ -25,7 +25,38 @@ This project showcases a **Zero Trust-based security framework** for Smart IoT d
   - ChaCha20-Poly1305 for authenticated, fast, symmetric encryption
 
 ---
+## Prerequisites
 
+Before setting up the system, ensure the following hardware, software, and configurations are in place.
+
+### Hardware Requirements
+
+- ESP32 development board (with USB cable)
+- Sensors (e.g., DHT11, ultrasonic, etc.)
+- Raspberry Pi 4 (or similar SBC with network access)
+- Linux PC (to run Open5GS and Flask receiver)
+- All devices should be connected to the same local network
+
+---
+
+### Software Requirements
+
+#### On ESP32:
+- Arduino IDE or PlatformIO
+- ESP32 board support installed
+- Required libraries for serial communication
+
+#### On Raspberry Pi (UE):
+- Python 3.x
+- pip or pip3
+- UERANSIM (built from source)
+- Python libraries: Flask, PySerial, Requests, Cryptography
+
+Install required libraries:
+```bash
+pip install flask pyserial requests cryptography
+
+---
 ## 🛠️ Setup Instructions
 
 This section provides step-by-step guidance to set up and run the complete system.
