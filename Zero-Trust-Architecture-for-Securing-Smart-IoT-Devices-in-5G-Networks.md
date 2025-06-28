@@ -54,3 +54,35 @@ make
 ```
 
 ---
+
+#### Run Flask Authenticator
+```bash
+cd /home/isfcr/server/authenticator
+pip install -r requirements.txt
+python3 app.py
+```
+
+This server:
+
+- Reads data from ESP32 over /dev/ttyUSB0
+
+- Authenticates with Keycloak using client credentials
+
+- Encrypts data using RSA + ChaCha20
+
+- Sends encrypted UDP packets to Receiver
+
+---
+
+#### 3. Core-PC Setup
+
+- Setup Open5gs and Configure yaml files for AMF, SMF, and UPF
+
+**Run Flask UDP Receiver:**
+```bash
+cd /home/isfcr/server/receiver
+pip install -r requirements.txt
+python3 receiver.py
+```
+
+
