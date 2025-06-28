@@ -7,12 +7,12 @@ This project showcases a **Zero Trust-based security framework** for Smart IoT d
 ## ⚙️ System Overview
 
 **Tech Stack**:
-- 🧠 **ESP32** – Collects sensor data
-- 📡 **Raspberry Pi 4** – Acts as UE (User Equipment) with UERANSIM
-- 🧵 **UERANSIM + Open5GS** – Simulate 5G RAN and Core
-- 🔐 **Keycloak** – OAuth 2.0-based Identity Provider
-- 🔄 **Flask-based Authenticator** – Validates token, encrypts data
-- 📊 **Flask Dashboard** – Monitors decrypted, verified data in real-time
+-  **ESP32** – Collects sensor data
+-  **Raspberry Pi 4** – Acts as UE (User Equipment) with UERANSIM
+-  **UERANSIM + Open5GS** – Simulate 5G RAN and Core
+-  **Keycloak** – OAuth 2.0-based Identity Provider
+-  **Flask-based Authenticator** – Validates token, encrypts data
+-  **Flask Dashboard** – Monitors decrypted, verified data in real-time
 
 ---
 
