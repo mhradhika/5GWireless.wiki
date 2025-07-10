@@ -1130,7 +1130,7 @@ Testing of all three UEs showed differentiated throughput according to slice cha
 
 https://github.com/user-attachments/assets/f06d1820-436e-4a00-9d53-0545dc4b02d3
 
-## 📉 **Grafana-Based Monitoring**
+### 📉 **Grafana-Based Monitoring**
 Grafana dashboards were utilized for real-time telemetry collection and performance visualization. The Prometheus stack was used to scrape metrics from various system exporters.
 
 - ✅ **AMF Registration Events**
