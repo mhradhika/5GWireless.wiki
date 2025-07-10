@@ -1,5 +1,3 @@
-# 🌐 Integrated RAN-Core Slicing Framework for End-to-End QoS in 5G Standalone Networks
-
 This project proposes an **Integrated RAN-Core Slicing Framework** for 5G Standalone (SA) networks, enabling **end-to-end Quality of Service (QoS)** across heterogeneous 5G applications, including **Ultra-Reliable Low Latency Communications (URLLC)**, **enhanced Mobile Broadband (eMBB)**, and **massive Machine Type Communications (mMTC)**. The architecture leverages **Open5GS** as the Core Network and **UERANSIM** for the RAN, supporting **dynamic slice orchestration**, **cross-domain policy enforcement**, and **performance-aware resource management**. Monitoring and visualization are facilitated via **Prometheus** and **Grafana**.
 
 ---
