@@ -1169,11 +1169,11 @@ Throughput patterns across slices during simultaneous transmission.
 <img width="1842" height="925" alt="dnn_error" src="https://github.com/user-attachments/assets/a09ac9bb-459b-486d-bfab-d8460dc0bcf3" />
 
 
-### 3️⃣ **📉 Grafana Shows No Data**  
+### 3️⃣ **Grafana Shows No Data**  
 **🔍 Cause**: Prometheus not scraping or misconfigured targets.  
 **🛠️ Fix**: Verify `prometheus.yml` has the correct job target; ensure exporters are running.
 
-### 4️⃣ **🚫 UE Authentication Fails**  
+### 4️⃣ **UE Authentication Fails**  
 **🔍 Cause**: IMSI/key mismatch between UE and Core DB.  
 **🛠️ Fix**: Confirm values in `ue.yaml` match the Open5GS WebUI or MongoDB.
 <img width="1851" height="465" alt="imsi_error" src="https://github.com/user-attachments/assets/1f97e21c-1206-4f1f-b392-1814f71c6cc2" />
