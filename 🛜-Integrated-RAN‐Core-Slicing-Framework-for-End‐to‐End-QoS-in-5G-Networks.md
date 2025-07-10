@@ -613,7 +613,7 @@ Integrate Prometheus and Grafana to enable real-time monitoring and visualizatio
 
 ### 🐘 **Prometheus**
 
-- **Installation**:
+### **Installation**:
 ```bash
 sudo useradd --no-create-home --shell /bin/false prometheus
 wget https://github.com/prometheus/prometheus/releases/latest/download/prometheus-*.linux-amd64.tar.gz
@@ -624,7 +624,7 @@ sudo mv promtool /usr/local/bin/
 sudo mkdir -p /etc/prometheus /var/lib/prometheus
 sudo mv consoles/ console_libraries/ prometheus.yml /etc/prometheus/
 ```
-**🛠️ Configuration**:
+#### **🛠️ Configuration**:
 Edit the Prometheus config file:
 
 ```yaml
@@ -640,7 +640,7 @@ scrape_configs:
 Replace `localhost:9090` with the actual IP and port of the metrics exporter (if using open5gs-exporter or custom Flask exporter).
 Adjust targets as per your metrics exporter configuration.
 
-**🚀 Running Prometheus**:
+#### **🚀 Running Prometheus**:
 ```bash
 prometheus --config.file=/etc/prometheus/prometheus.yml
 ```
@@ -648,7 +648,7 @@ Prometheus will be accessible at: `http://<server-ip>:9090`
 
 ### 📈 **Grafana**
 
-- **Installation**:
+#### **Installation**:
 ```bash
 sudo apt install -y software-properties-common
 sudo add-apt-repository "deb https://packages.grafana.com/oss/deb stable main"
@@ -659,7 +659,7 @@ sudo systemctl enable grafana-server
 sudo systemctl start grafana-server
 ```
 
-**📊 Configuration**:
+#### **📊 Configuration**:
 1. Open Grafana in browser: `http://<server-ip>:3000`
 2. Login with default credentials:
    - **Username**: `admin`
@@ -670,14 +670,14 @@ sudo systemctl start grafana-server
    - Set URL to `http://localhost:9090` (or actual Prometheus IP)
    - Click **Save & Test**
 
-- **Importing Dashboard**:
+#### **Importing Dashboard**:
 You can import prebuilt Open5GS dashboards or create your own:
 
 1. Go to ➕ → **Import**.
 2. Enter dashboard ID or upload a `.json` file.
 3. Select Prometheus as the data source.
 
-**✅ Recommended Metrics to Visualize**:
+#### **✅ Recommended Metrics to Visualize**:
 
 1. `open5gs_amf_connected_ues` -> Connected UEs to AMF.        
 2. `open5gs_smf_pdu_sessions`  -> Active PDU sessions per SMF.        
@@ -685,19 +685,19 @@ You can import prebuilt Open5GS dashboards or create your own:
 4. `open5gs_slice_throughput`  -> Throughput per slice.        
 5. `open5gs_qos_latency_ms`    -> Latency per QoS Flow.        
 
-**🧪 Validation**:
+#### **🧪 Validation**:
 
 1. Check Prometheus targets at `http://<server-ip>:9090/targets`
 2. Verify Grafana panels update with live Open5GS metrics
 3. Inspect logs if no data appears (`journalctl -u grafana-server`)
 
-**📌 Notes**:
+### **📌 Notes**:
 
 1. Make sure firewalls allow port `9090` (Prometheus) and `3000` (Grafana)
 2. If using remote exporters, allow them in Prometheus static config
 3. Consider using `node_exporter` for server-level metrics
 
-- **Further Enquiry**:
+### **📚 Further Enquiry**:
 1. [Prometheus Docs](https://prometheus.io/docs/)
 2. [Grafana Docs](https://grafana.com/docs/)
 
