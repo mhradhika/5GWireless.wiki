@@ -26,7 +26,7 @@ This project proposes an **Integrated RAN-Core Slicing Framework** for 5G Standa
 
 ![Slicing Diagram](https://github.com/user-attachments/assets/8bbd9df3-95a8-43d5-b91a-96cc1c4086e1)
 
-### Key Components:
+### 🔧Key Components:
 
 - **RAN Slicing**: Enables radio resource isolation and prioritization across services.
 - **Core Slicing**: Differentiates core network functionalities using S-NSSAI for each service class.
