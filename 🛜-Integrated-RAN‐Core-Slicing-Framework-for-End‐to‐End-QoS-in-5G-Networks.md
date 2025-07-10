@@ -1048,8 +1048,6 @@ measurement:
 log:
   level: debug
 ```
-## **📌 Note**: 
-- All configurations are subject to alignment with the Open5GS subscriber database and must reflect accurate keys, SUPIs, PLMN details, and slice associations for seamless network registration and session establishment.
 
 ---
 ### 🧰 **UERANSIM Service Scripts**
@@ -1072,12 +1070,13 @@ gnome-terminal -- bash -c "sudo ./build/nr-ue -c config/open5gs-ue2.yaml; exec b
 ```
 Ensure gnome-terminal is installed and the working directory contains UERANSIM build and config files.
 
-## **📌 Note**:
+### **📌 Note**:
 - All IPs, ports, and configuration values must be adjusted based on your actual testbed environment.
+- All configurations are subject to alignment with the Open5GS subscriber database and must reflect accurate keys, SUPIs, PLMN details, and slice associations for seamless network registration and session establishment.
 
 ---
 
-## **Results**
+## **🖥️ Results**
 This section presents experimental results from the integration of UERANSIM with Open5GS, focusing on gNB/UE connectivity, RAN-Core slice mapping, handover events, QoS metrics, and visualization dashboards.
 
 ### 📡 **gNB and UE Connection Establishment**
