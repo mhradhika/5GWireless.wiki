@@ -16,7 +16,11 @@ This project presents an **Integrated RAN-Core Slicing Framework** for 5G Standa
 
 ## 🔐 Architecture Overview
 
+<img width="836" height="523" alt="5g_arch" src="https://github.com/user-attachments/assets/8c49ade4-9095-4b07-a932-58d9812c6a14" />
+
 ### 🔁 Integrated Slicing
+
+<img width="911" height="656" alt="5g_slicing_2" src="https://github.com/user-attachments/assets/8bbd9df3-95a8-43d5-b91a-96cc1c4086e1" />
 
 - **RAN Slicing**: Virtualizes radio resources for service-specific treatment.
 - **Core Slicing**: Partitions core functions based on service type via S-NSSAI.
@@ -30,6 +34,8 @@ This project presents an **Integrated RAN-Core Slicing Framework** for 5G Standa
 - **UPF** – Traffic routing and flow enforcement
 - **NSSF** – Slice selection based on service type
 - **PCF** – QoS & policy enforcement across domains
+
+<img width="1310" height="930" alt="ppt_arch" src="https://github.com/user-attachments/assets/cf021f44-a914-4f23-a4c3-ae9ca54185cf" />
 
 ---
 
@@ -52,4 +58,14 @@ This project presents an **Integrated RAN-Core Slicing Framework** for 5G Standa
 ---
 
 ## 🛠️ Setup Instructions
+
+Follow the instructions given in [Open5Gs and UERANSIM](https://github.com/mhradhika/5GTrial/wiki/1.Open5Gs-and-UERANSIM) to successfully install Open5GS and UERANSIM.
+
+## ⚙️ Configuration Guide
+
+This section provides the configuration details for setting up **Open5GS** (5G Core) and **UERANSIM** (gNB and UE) to support integrated RAN-Core slicing with QoS.
+
+### 🧠 Open5GS Configuration
+
+
 
