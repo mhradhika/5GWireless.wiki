@@ -613,7 +613,7 @@ Integrate Prometheus and Grafana to enable real-time monitoring and visualizatio
 
 ### 🐘 **Prometheus**
 
-### **Installation**:
+### **💾 Installation**:
 ```bash
 sudo useradd --no-create-home --shell /bin/false prometheus
 wget https://github.com/prometheus/prometheus/releases/latest/download/prometheus-*.linux-amd64.tar.gz
@@ -648,7 +648,7 @@ Prometheus will be accessible at: `http://<server-ip>:9090`
 
 ### 📈 **Grafana**
 
-#### **Installation**:
+#### **💾 Installation**:
 ```bash
 sudo apt install -y software-properties-common
 sudo add-apt-repository "deb https://packages.grafana.com/oss/deb stable main"
