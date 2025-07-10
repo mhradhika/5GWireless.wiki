@@ -49,7 +49,7 @@ This project proposes an **Integrated RAN-Core Slicing Framework** for 5G Standa
 
 ## 🧱 **Prerequisites**
 
-## 📦 **Hardware Requirements**
+### 📦 **Hardware Requirements**
 
 - **Core Machine**:
   - CPU: ≥ 8 Cores
@@ -61,7 +61,7 @@ This project proposes an **Integrated RAN-Core Slicing Framework** for 5G Standa
   - RAM: ≥ 8 GB
 - All components must reside on the same subnet/local area network.
 
-## 💽 **Software Requirements**
+### 💽 **Software Requirements**
 
 - **Operating System**: Ubuntu 20.04 LTS or later
 - **Open5GS**: Built from source to ensure compatibility and customization
@@ -93,7 +93,7 @@ This section outlines the essential configurations required to enable integrated
 
 ## 🧠 **Open5GS Configuration**
 
-## 👤 **Subscriber Registration via Web UI**
+### 👤 **Subscriber Registration via Web UI**
 1. Open the Open5GS WebUI in your browser:
 http://localhost:9999
 
@@ -109,7 +109,7 @@ http://localhost:9999
 <img width="1554" height="854" alt="UE-3_Info" src="https://github.com/user-attachments/assets/97f6c45a-b93f-4f1e-861f-6d4c9c8b570d" />
 
 
-## 📝 **Config Files**
+### 📝 **Config Files**
 Below are the sample configuration templates for each 5G Core function. All files must be placed under /etc/open5gs/ unless otherwise specified.
 
 - **AMF.yaml**:
@@ -550,7 +550,7 @@ tail -f /var/log/open5gs/*.log
 ```
 This will help monitor service activity and diagnose potential configuration errors.
 
-## 🧰 **Open5GS Service Scripts**
+### 🧰 **Open5GS Service Scripts**
 
 This section provides utility bash scripts to streamline the management of Open5GS services.
 
@@ -599,7 +599,7 @@ sudo systemctl stop open5gs-bsfd
 sudo systemctl stop open5gs-udrd
 sudo systemctl stop open5gs-webui
 ```
-## 🧱 **Iptables Settings**
+### 🧱 **Iptables Settings**
 
 Ensure that routing rules allow GTP-U traffic for proper data plane functionality:
 
@@ -611,7 +611,7 @@ Ensure that routing rules allow GTP-U traffic for proper data plane functionalit
 ## 📊 **Prometheus & Grafana Setup Guide**
 Integrate Prometheus and Grafana to enable real-time monitoring and visualization of Open5GS performance metrics.
 
-## 🐘 **Prometheus**
+### 🐘 **Prometheus**
 
 - **Installation**:
 ```bash
@@ -646,7 +646,7 @@ prometheus --config.file=/etc/prometheus/prometheus.yml
 ```
 Prometheus will be accessible at: `http://<server-ip>:9090`
 
-## 📈 **Grafana**
+### 📈 **Grafana**
 
 - **Installation**:
 ```bash
@@ -706,7 +706,7 @@ You can import prebuilt Open5GS dashboards or create your own:
 ## 📶 **UERANSIM Configuration**
 This section outlines the configuration details for the UERANSIM components (gNB and UEs) used in integration with the Open5GS 5G Core. Ensure IP addresses and PLMN parameters are aligned with your network topology and Open5GS setup.
 
-## 📡 **gNB Config File**
+### 📡 **gNB Config File**
 Ensure the following gNB configuration file is updated to reflect the correct AMF IP and slice details:
 ```
 mcc: "001"  # Primary PLMN MCC
@@ -782,7 +782,7 @@ handover:
       port: 38412
 ```
 
-## 📱 **UE Config Files**
+### 📱 **UE Config Files**
 The following sections detail configuration templates for various UEs targeting different network slices. Ensure supi, keys, and slice configurations align with the Open5GS subscribers and network definitions.
 
 - **🟩 UE-1 eMBB Slice**
@@ -1052,7 +1052,7 @@ log:
 - All configurations are subject to alignment with the Open5GS subscriber database and must reflect accurate keys, SUPIs, PLMN details, and slice associations for seamless network registration and session establishment.
 
 ---
-## 🧰 **UERANSIM Service Scripts**
+### 🧰 **UERANSIM Service Scripts**
 
 Use the following bash script to launch gNB and three UE instances in separate terminals for parallel operation.
 ```bash
@@ -1080,13 +1080,13 @@ Ensure gnome-terminal is installed and the working directory contains UERANSIM b
 ## **Results**
 This section presents experimental results from the integration of UERANSIM with Open5GS, focusing on gNB/UE connectivity, RAN-Core slice mapping, handover events, QoS metrics, and visualization dashboards.
 
-## 📡 **gNB and UE Connection Establishment**
+### 📡 **gNB and UE Connection Establishment**
 The gNB successfully establishes a connection with the 5G Core (AMF), followed by UE registration and PDU session establishment for each slice-specific UE.
 <img width="1841" height="1031" alt="GNB_UE_Connection" src="https://github.com/user-attachments/assets/f3e3b403-62ea-4f4d-8d42-92f96445d8fe" />
 
 https://github.com/user-attachments/assets/41ea5d42-e497-40d7-9385-e584f13e0e8b
 
-## 🧩 **RAN and Core Slice Mapping (via Wireshark)**
+### 🧩 **RAN and Core Slice Mapping (via Wireshark)**
 
 - **RAN Slice Mapping for UE-1 eMBB Slice**:
 <img width="1920" height="1080" alt="RAN_Slice-1" src="https://github.com/user-attachments/assets/f2a894dc-186a-4c31-920a-fd0f85dc4cae" />
@@ -1110,14 +1110,14 @@ https://github.com/user-attachments/assets/41ea5d42-e497-40d7-9385-e584f13e0e8b
 <img width="1920" height="1080" alt="Core_Slice-3" src="https://github.com/user-attachments/assets/fe405781-f88f-47d0-ae14-813b62385c57" />
 
 
-## 🔄 **gNB Handover Session**
+### 🔄 **gNB Handover Session**
 The handover procedure from gNB-1 to gNB-2 was executed successfully without any disruption to ongoing PDU sessions. The session continuity validates seamless mobility support.
 <img width="1842" height="925" alt="Gnb_handover-1" src="https://github.com/user-attachments/assets/0377a4c8-224a-4692-8ea5-d7298670c0b5" />
 <img width="1842" height="846" alt="Gbb_handover-2" src="https://github.com/user-attachments/assets/d116f8ee-28a2-48be-9fae-ee392718ced9" />
 
 https://github.com/user-attachments/assets/c1c230af-7ab7-4167-8706-6b46492574ba
 
-## 📶 **QoS Evaluation: Throughput and Latency**
+### 📶 **QoS Evaluation: Throughput and Latency**
 
 - 📥 **Throughput Analysis**
 Testing of all three UEs showed differentiated throughput according to slice characteristics:
@@ -1159,23 +1159,22 @@ Throughput patterns across slices during simultaneous transmission.
 
 ## ⚠️  **Common Issues & Troubleshooting**
 
-## 1️⃣ **UERANSIM Not Connecting to Core**  
+### 1️⃣ **UERANSIM Not Connecting to Core**  
 **🔍 Cause**: Mismatch in MCC/MNC or missing UE subscription.  
 **🛠️ Fix**: Check that `ue.yaml` and Open5GS subscriber DB use the same MCC/MNC and IMSI.
 <img width="1842" height="212" alt="mcc_mnc_error" src="https://github.com/user-attachments/assets/ca72e93d-067f-4cd1-a92c-6474dacb616c" />
 
-
-## 2️⃣ **Slice Selection Not Triggering** 
+### 2️⃣ **Slice Selection Not Triggering** 
 **🔍 Cause**: Improper or missing S-NSSAI configuration.
 **🛠️ Fix**: Ensure S-NSSAI is defined and matches in both `ue.yaml` and `nssf.yaml`.
 <img width="1842" height="925" alt="dnn_error" src="https://github.com/user-attachments/assets/a09ac9bb-459b-486d-bfab-d8460dc0bcf3" />
 
 
-## 3️⃣ **📉 Grafana Shows No Data**  
+### 3️⃣ **📉 Grafana Shows No Data**  
 **🔍 Cause**: Prometheus not scraping or misconfigured targets.  
 **🛠️ Fix**: Verify `prometheus.yml` has the correct job target; ensure exporters are running.
 
-## 4️⃣ **🚫 UE Authentication Fails**  
+### 4️⃣ **🚫 UE Authentication Fails**  
 **🔍 Cause**: IMSI/key mismatch between UE and Core DB.  
 **🛠️ Fix**: Confirm values in `ue.yaml` match the Open5GS WebUI or MongoDB.
 <img width="1851" height="465" alt="imsi_error" src="https://github.com/user-attachments/assets/1f97e21c-1206-4f1f-b392-1814f71c6cc2" />
