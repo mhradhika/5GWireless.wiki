@@ -14,12 +14,6 @@ This project proposes an **Integrated RAN-Core Slicing Framework** for 5G Standa
 
 ---
 
-## 🔐 **Architecture Overview**
-
-![Architecture Diagram](https://github.com/user-attachments/assets/8c49ade4-9095-4b07-a932-58d9812c6a14)
-
----
-
 ## 🔁 **Integrated Slicing Model**
 
 ![Slicing Diagram](https://github.com/user-attachments/assets/8bbd9df3-95a8-43d5-b91a-96cc1c4086e1)
@@ -89,9 +83,9 @@ These commands ensure the Open5GS core services and MongoDB database are active 
 
 This section outlines the essential configurations required to enable integrated RAN-Core slicing with end-to-end QoS management using Open5GS and UERANSIM.
 
-## 🧠 **Open5GS Configuration**
+## 🧠 **Open5GS Configuration (Core Side)**
 
-### 👤 **Subscriber Registration via Web UI**
+### 👤 **Subscriber Registration via Web UI (Core Side)**
 1. Open the Open5GS WebUI in your browser:
 http://localhost:9999
 
@@ -107,7 +101,7 @@ http://localhost:9999
 <img width="1554" height="854" alt="UE-3_Info" src="https://github.com/user-attachments/assets/97f6c45a-b93f-4f1e-861f-6d4c9c8b570d" />
 
 
-### 📝 **Config Files**
+### 📝 **Config Files (Core Side)**
 Below are the sample configuration templates for each 5G Core function. All files must be placed under /etc/open5gs/ unless otherwise specified.
 
 - **AMF.yaml**:
@@ -537,7 +531,7 @@ pcf:
       gbr: 25Mbps
       mbr: 50Mbps
 ```
-**📌 Notes**:
+**📌 Notes (Core Side)**:
 1. Ensure MongoDB is running before launching Open5GS components.
 2. All IP addresses and interface bindings in .yaml files should be tailored based on your system's local network configuration.
 3. QoS parameters (5QI, ARP, GBR, MBR) must align with the service type (eMBB, URLLC, mMTC).
@@ -548,7 +542,7 @@ tail -f /var/log/open5gs/*.log
 ```
 This will help monitor service activity and diagnose potential configuration errors.
 
-### 🧰 **Open5GS Service Scripts**
+### 🧰 **Open5GS Service Scripts (Core Side)**
 
 This section provides utility bash scripts to streamline the management of Open5GS services.
 
@@ -597,7 +591,7 @@ sudo systemctl stop open5gs-bsfd
 sudo systemctl stop open5gs-udrd
 sudo systemctl stop open5gs-webui
 ```
-### 🧱 **Iptables Settings**
+### 🧱 **Iptables Settings (Core Side)**
 
 Ensure that routing rules allow GTP-U traffic for proper data plane functionality:
 
@@ -606,12 +600,12 @@ Ensure that routing rules allow GTP-U traffic for proper data plane functionalit
 
 ---
 
-## 📊 **Prometheus & Grafana Setup Guide**
+## 📊 **Prometheus & Grafana Setup Guide (Core Side)**
 Integrate Prometheus and Grafana to enable real-time monitoring and visualization of Open5GS performance metrics.
 
-### 🐘 **Prometheus**
+### 🐘 **Prometheus (Core Side)**
 
-### **💾 Installation**
+### **💾 Installation (Core Side)**
 ```bash
 sudo useradd --no-create-home --shell /bin/false prometheus
 wget https://github.com/prometheus/prometheus/releases/latest/download/prometheus-*.linux-amd64.tar.gz
@@ -622,7 +616,7 @@ sudo mv promtool /usr/local/bin/
 sudo mkdir -p /etc/prometheus /var/lib/prometheus
 sudo mv consoles/ console_libraries/ prometheus.yml /etc/prometheus/
 ```
-#### **🛠️ Configuration**
+#### **🛠️ Configuration (Core Side)**
 Edit the Prometheus config file:
 
 ```yaml
@@ -638,15 +632,15 @@ scrape_configs:
 Replace `localhost:9090` with the actual IP and port of the metrics exporter (if using open5gs-exporter or custom Flask exporter).
 Adjust targets as per your metrics exporter configuration.
 
-#### **🚀 Running Prometheus**
+#### **🚀 Running Prometheus (Core Side)**
 ```bash
 prometheus --config.file=/etc/prometheus/prometheus.yml
 ```
 Prometheus will be accessible at: `http://<server-ip>:9090`
 
-### 📈 **Grafana**
+### 📈 **Grafana (Core Side)**
 
-#### **💾 Installation**
+#### **💾 Installation (Core Side)**
 ```bash
 sudo apt install -y software-properties-common
 sudo add-apt-repository "deb https://packages.grafana.com/oss/deb stable main"
@@ -657,7 +651,7 @@ sudo systemctl enable grafana-server
 sudo systemctl start grafana-server
 ```
 
-#### **📊 Configuration**
+#### **📊 Configuration (Core Side)**
 1. Open Grafana in browser: `http://<server-ip>:3000`
 2. Login with default credentials:
    - **Username**: `admin`
@@ -668,14 +662,14 @@ sudo systemctl start grafana-server
    - Set URL to `http://localhost:9090` (or actual Prometheus IP)
    - Click **Save & Test**
 
-#### **🗂️ Importing Dashboard**
+#### **🗂️ Importing Dashboard (Core Side)**
 You can import prebuilt Open5GS dashboards or create your own:
 
 1. Go to ➕ → **Import**.
 2. Enter dashboard ID or upload a `.json` file.
 3. Select Prometheus as the data source.
 
-#### **✅ Recommended Metrics to Visualize**
+#### **✅ Recommended Metrics to Visualize (Core Side)**
 
 1. `open5gs_amf_connected_ues` -> Connected UEs to AMF.        
 2. `open5gs_smf_pdu_sessions`  -> Active PDU sessions per SMF.        
@@ -683,13 +677,13 @@ You can import prebuilt Open5GS dashboards or create your own:
 4. `open5gs_slice_throughput`  -> Throughput per slice.        
 5. `open5gs_qos_latency_ms`    -> Latency per QoS Flow.        
 
-#### **🧪 Validation**
+#### **🧪 Validation (Core Side)**
 
 1. Check Prometheus targets at `http://<server-ip>:9090/targets`
 2. Verify Grafana panels update with live Open5GS metrics
 3. Inspect logs if no data appears (`journalctl -u grafana-server`)
 
-### **📌 Notes**
+### **📌 Notes (Core Side)**
 
 1. Make sure firewalls allow port `9090` (Prometheus) and `3000` (Grafana)
 2. If using remote exporters, allow them in Prometheus static config
@@ -701,10 +695,10 @@ You can import prebuilt Open5GS dashboards or create your own:
 
 ---
 
-## 📶 **UERANSIM Configuration**
+## 📶 **UERANSIM Configuration (UE Side)**
 This section outlines the configuration details for the UERANSIM components (gNB and UEs) used in integration with the Open5GS 5G Core. Ensure IP addresses and PLMN parameters are aligned with your network topology and Open5GS setup.
 
-### 📡 **gNB Config File**
+### 📡 **gNB Config File (UE Side)**
 Ensure the following gNB configuration file is updated to reflect the correct AMF IP and slice details:
 ```
 mcc: "001"  # Primary PLMN MCC
@@ -780,10 +774,10 @@ handover:
       port: 38412
 ```
 
-### 📱 **UE Config Files**
+### 📱 **UE Config Files (UE Side)**
 The following sections detail configuration templates for various UEs targeting different network slices. Ensure supi, keys, and slice configurations align with the Open5GS subscribers and network definitions.
 
-- **🟩 UE-1 eMBB Slice**
+- **🟩 UE-1 eMBB Slice (UE Side)**
 ```
 supi: 'imsi-001010000000001'
 mcc: "001"
@@ -870,8 +864,8 @@ measurement:
 log:
   level: debug
 ```
-
-- **🟨 UE-2 URLLC Slice**
+ 
+- **🟨 UE-2 URLLC Slice (UE Side)**
 ```
 supi: 'imsi-001010000000002'  # Correct IMSI for UE2
 mcc: "001"
@@ -959,7 +953,7 @@ log:
   level: debug
 ```
 
-- **🟦 UE-3 mMTC Slice**
+- **🟦 UE-3 mMTC Slice (UE Side)**
 ```
 supi: 'imsi-001010000000003'  # Correct IMSI for UE3
 mcc: "001"
@@ -1048,7 +1042,7 @@ log:
 ```
 
 ---
-### 🧰 **UERANSIM Service Scripts**
+### 🧰 **UERANSIM Service Scripts (UE Side)**
 
 Use the following bash script to launch gNB and three UE instances in separate terminals for parallel operation.
 ```bash
@@ -1068,7 +1062,7 @@ gnome-terminal -- bash -c "sudo ./build/nr-ue -c config/open5gs-ue2.yaml; exec b
 ```
 Ensure gnome-terminal is installed and the working directory contains UERANSIM build and config files.
 
-### **📌 Note**
+### **📌 Note (UE Side)**
 - All IPs, ports, and configuration values must be adjusted based on your actual testbed environment.
 - All configurations are subject to alignment with the Open5GS subscriber database and must reflect accurate keys, SUPIs, PLMN details, and slice associations for seamless network registration and session establishment.
 
@@ -1184,6 +1178,63 @@ Throughput patterns across slices during simultaneous transmission.
 - 🏭 Transition to commercial-grade 5G hardware platforms for performance benchmarking  
 - 🧠 Integrate AI-based slice orchestration for real-time adaptive resource allocation  
 - 🌐 Extend to cross-domain slice federation and inter-PLMN slicing scenarios
+
+---
+## 📚 **References**
+
+### 📄 **Academic Papers**
+
+1. **ORANSlice: An Open-Source 5G Network Slicing Platform for O-RAN**  
+   *Cheng, H. et al.*  
+   [arXiv PDF](https://arxiv.org/abs/2410.12978)
+
+2. **EdgeSlice: Slicing Wireless Edge Computing Network with Decentralized Deep Reinforcement Learning**  
+   *Liu, Q., Han, T., Moges, E.*  
+   [GitHub Repo](https://github.com/liuqiang12040913/dynamic_end_to_end_slicing)
+
+3. **End-to-End Slicing of RAN Based on Next-Generation Optical Access Network**  
+   *Centofanti, C. et al.*  
+   [Springer PDF](https://link.springer.com/content/pdf/10.1007/s11107-024-01020-9.pdf)
+
+4. **A Network Slicing Framework for End-to-End QoS Provisioning in 5G Networks**  
+   *Ye, Q. et al.*  
+   [UWaterloo PDF](https://uwaterloo.ca/scholar/sites/ca.scholar/files/wzhuang/files/a_network_slicing_framework_for_end-to-end_qosprovisioning_in_5g_networks.pdf)
+
+5. **Communication and Computation O-RAN Resource Slicing for URLLC Services Using Deep RL**  
+   *Filali, A. et al.*  
+   [arXiv PDF](https://arxiv.org/abs/2202.06439)
+
+### 🛠️ Implementations & GitHub Projects
+
+- **ORANSlice: 5G RAN-Core-Edge Slicing with O-RAN and OpenAirInterface**  
+  [GitHub - wineslab/ORANSlice](https://github.com/wineslab/ORANSlice)
+
+- **Integrated RAN-Core Slicing Framework for End-to-End QoS in 5G Networks**  
+  [GitHub - Thanvish07/Integrated-RAN-Core-Slicing-Framework](https://github.com/Thanvish07/Integrated-RAN-Core-Slicing-Framework-For-End-to-End-QoS-in-5G-Networks)
+
+- **Dynamic End-to-End Slicing (EdgeSlice DRL implementation)**  
+  [GitHub - liuqiang12040913/dynamic_end_to_end_slicing](https://github.com/liuqiang12040913/dynamic_end_to_end_slicing)
+
+### 🔎 Optional & Related Works
+
+- **OnSlicing** — End-to-End Online Slicing System with Reinforcement Learning  
+  [Presentation PDF](https://liuqiang12040913.github.io/assets/slides/CoNEXT2021_OnSlicing.pdf)
+
+- **Zipper** — Real-Time RAN Slicing with Service-Aware Scheduling  
+  [NSDI Paper PDF](https://people.csail.mit.edu/arjunvb/pubs/zipper-nsdi24-paper.pdf)
+
+---
+
+## 🎓 **Project Presentation**
+
+This project, **"Integrated RAN‐Core Slicing Framework for End‐to‐End QoS in 5G Standalone Networks"**, was presented at the **16th INTERNATIONAL IEEE CONFERENCE ON COMPUTING, COMMUNICATION AND NETWORKING TECHNOLOGIES (ICCCNT)** — a premier venue for research in **computing**, **communication**, and **networking technologies**.
+
+### 🎤 **Conference Details:**
+- 🏛 **Event:** IEEE ICCCNT 2025.
+- 📅 **Date:** July 6 - 11, 2025.
+- 🌍 **Location:** IIT - Indore, Madhya Pradesh, India. 
+- 🗂 **Track:** Network Softwarization for 5G/6G.
+- 🧾 **Type:** Online Presentation.
 
 ---
 
