@@ -1209,8 +1209,15 @@ Throughput patterns across slices during simultaneous transmission.
 - **ORANSlice: 5G RAN-Core-Edge Slicing with O-RAN and OpenAirInterface**  
   [GitHub - wineslab/ORANSlice](https://github.com/wineslab/ORANSlice)
 
-- **Integrated RAN-Core Slicing Framework for End-to-End QoS in 5G Networks**  
-  [GitHub - Thanvish07/Integrated-RAN-Core-Slicing-Framework](https://github.com/Thanvish07/Integrated-RAN-Core-Slicing-Framework-For-End-to-End-QoS-in-5G-Networks)
+- **SliceSim: A Simulation Suite for Network Slicing in 5G Networks**
+  [GitHub - 
+cerob/slicesim](https://github.com/cerob/slicesim)
+
+- **5G Network Slicing for Wi-Fi Networks**
+  [GitHub - matteonerini/5g-network-slicing-for-wifi-networks](https://github.com/matteonerini/5g-network-slicing-for-wifi-networks)
+
+- **5G Network Slicing Simulation**
+  [GitHub - rohan-chandrashekar/5G-Network-Slicing](https://github.com/rohan-chandrashekar/5G-Network-Slicing)
 
 - **Dynamic End-to-End Slicing (EdgeSlice DRL implementation)**  
   [GitHub - liuqiang12040913/dynamic_end_to_end_slicing](https://github.com/liuqiang12040913/dynamic_end_to_end_slicing)
