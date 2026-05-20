@@ -76,11 +76,13 @@ curl -O http://localhost:9095/download_pcap?iface=n2_ngap
 
 **Stop the application:**
 ```bash
-# Ctrl+C in terminal, or:
+Ctrl+C in terminal, or:
 kill -SIGINT <pid>
-## Protocol & Radio Engine
 
-### PCAP Capture & Packet Builders
+
+#Protocol & Radio Engine
+
+##PCAP Capture & Packet Builders
 
 The protocol engine generates standards-compliant binary packets for all major 5G interfaces, openable directly in Wireshark.
 
@@ -106,7 +108,7 @@ The protocol engine generates standards-compliant binary packets for all major 5
 - **Data plane:** Per-tick GTP-U user-plane records per active UE (eMBB/URLLC/mMTC traffic)
 - **Handover:** NGAP Handover Required/Request/Notify → RRC Reconfiguration
 
-### PHY / AMC / Propagation Models
+## PHY / AMC / Propagation Models
 
 The PHY engine implements the full 3GPP TR 38.901 UMi Street Canyon channel model chain.
 
@@ -129,7 +131,7 @@ where Signal includes path loss + 64-antenna beamforming gain (up to 18 dB) + 4-
 - CQI 0–15 mapped to QPSK / 16QAM / 64QAM / 256QAM
 - BLER computed via logistic curve with 4 dB OLMA margin and HARQ combining gain (3 dB/round)
 
-### MAC Schedulers & Latency
+## MAC Schedulers & Latency
 
 **Three schedulers available (switchable live via dashboard):**
 
