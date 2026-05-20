@@ -73,7 +73,7 @@ kill -SIGINT <pid>
 ```
 
 ---
-# 🛠️ Technical Implementation: The 5G Digital Twin Engine
+# Technical Doc: The 5G Digital Twin Engine
 
 ---
 
