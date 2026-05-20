@@ -1,21 +1,16 @@
-# 5G Digital Twin for Real Networks using ns3
+5G Digital Twin for Real Networks using ns3
 
-## Overview
+# Overview
 
 A real-time, physics-accurate simulation platform that mirrors live 5G network behaviour in a virtual digital twin. The system pairs a single-cell real network simulator (RealisticSim) with a fully configurable multi-gNB digital twin (TwinSim), exposes all metrics through a browser dashboard, and generates Wireshark-compatible PCAP traces across all 5G protocol layers.
 
 **Technology Stack:** Python 3.10+ | ns-3 v3.46 | cppyy | 3GPP TR 38.901 | HTTP/REST
 
-**Key objectives:**
-- Mirror real 5G NR network conditions in real time using a software-defined digital twin
-- Implement 3GPP TR 38.901 channel models — UMi Street Canyon, shadow fading, fast fading, Doppler
-- Support multi-gNB deployments with per-cell resource block partitioning across eMBB, URLLC, and mMTC slices
-- Generate Wireshark-compatible PCAP captures for every major 5G interface (Uu, N2, N3, F1, SBA, CoAP, ICMP)
-- Model 5G Core network functions: NWDAF, NEF, AMF/SMF, PCF, Near-RT RIC, UPF
 
----
+# Architecture
 
-## Architecture
+<img width="571" height="231" alt="Untitled Diagram drawio(3)" src="https://github.com/user-attachments/assets/bf45f94a-fe01-47b9-8677-2ec266d2471d" />
+
 
 The platform is structured into five layers:
 
@@ -27,18 +22,10 @@ The platform is structured into five layers:
 | Simulation Engine | RealisticSim, TwinSim, UE, GNB, NAS state machine | Runs real and twin simulations; manages UE lifecycle and handovers |
 | 5G Core NFs | NWDAF, NEF, NearRTRIC, UPFMonitor, SBABus | Core analytics, exposure, RIC E2 telemetry, UPF monitoring |
 
-**Threading model:** Three concurrent threads — RealisticSim thread (1 tick/sec), TwinSim thread (own tick loop), and a PCAP flush thread (every 30 ticks) — plus the main HTTP server thread.
 
-**Data flow per tick:**
-1. RealisticSim: mobility → PHY → NAS → PF scheduling → MAC throughput → PCAP write
-2. TwinSim: NWDAF analytics → NEF exposure → UPF monitor → UE reconciliation → PHY (per-gNB) → NAS → scheduling → PCAP
-3. Dashboard polls `/status` every second and renders KPIs, canvas, UE table, SBA events
+# Installation & Setup
 
----
-
-## Installation & Setup
-
-### Prerequisites
+## Prerequisites
 
 | Component | Version | Purpose |
 |---|---|---|
@@ -50,7 +37,7 @@ The platform is structured into five layers:
 | CMake | 3.16+ | ns3 build system |
 | Web Browser | Chrome 100+ / Firefox 100+ | Dashboard access |
 
-### Install Dependencies & ns-3.46
+## Install Dependencies & ns-3.46
 
 **Step 1 — System packages:**
 ```bash
@@ -83,7 +70,7 @@ echo "/home/cleanuser/ns-3-dev/build/lib" | sudo tee /etc/ld.so.conf.d/ns3.conf
 sudo ldconfig
 ```
 
-### Run the Digital Twin
+## Run the Digital Twin
 
 ```bash
 python3 dt.py
@@ -112,9 +99,9 @@ kill -SIGINT <pid>
 
 ---
 
-## Protocol & Radio Engine
+# Protocol & Radio Engine
 
-### PCAP Capture & Packet Builders
+## PCAP Capture & Packet Builders
 
 The protocol engine generates standards-compliant binary packets for all major 5G interfaces, openable directly in Wireshark.
 
@@ -140,7 +127,7 @@ The protocol engine generates standards-compliant binary packets for all major 5
 - **Data plane:** Per-tick GTP-U user-plane records per active UE (eMBB/URLLC/mMTC traffic)
 - **Handover:** NGAP Handover Required/Request/Notify → RRC Reconfiguration
 
-### PHY / AMC / Propagation Models
+## PHY / AMC / Propagation Models
 
 The PHY engine implements the full 3GPP TR 38.901 UMi Street Canyon channel model chain.
 
@@ -163,7 +150,7 @@ where Signal includes path loss + 64-antenna beamforming gain (up to 18 dB) + 4-
 - CQI 0–15 mapped to QPSK / 16QAM / 64QAM / 256QAM
 - BLER computed via logistic curve with 4 dB OLMA margin and HARQ combining gain (3 dB/round)
 
-### MAC Schedulers & Latency
+## MAC Schedulers & Latency
 
 **Three schedulers available (switchable live via dashboard):**
 
