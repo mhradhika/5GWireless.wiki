@@ -4,7 +4,7 @@
 
 # Architecture
 
-## Installation & Setup
+# Installation & Setup
 ## Prerequisites
 ## Install Dependencies & ns-3.46
 ## Run the Digital Twin
