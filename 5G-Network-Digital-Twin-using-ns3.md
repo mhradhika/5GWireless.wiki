@@ -84,8 +84,8 @@ On startup you will see:
 [3/3] Dashboard -> http://localhost:9095/
 
 Open `http://localhost:9095` in your browser.
-The dashboard should look like this
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/65ee8f9c-980e-4b17-b464-b88e3fad82e9" />
+The dashboard will look like this
+<img width="2500" height="750" alt="image" src="https://github.com/user-attachments/assets/65ee8f9c-980e-4b17-b464-b88e3fad82e9" />
 
 
 **PCAP captures** are saved to `./pcap/` and can be downloaded via the dashboard or REST API:
