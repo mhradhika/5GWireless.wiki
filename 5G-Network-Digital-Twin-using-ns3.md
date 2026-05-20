@@ -38,7 +38,11 @@ The platform is structured into five layers:
 | Web Browser | Chrome 100+ / Firefox 100+ | Dashboard access |
 
 
-# Run the setup script:
+# Run the se
+[dt.py](https://github.com/user-attachments/files/28047854/dt.py)
+tup script:
+[install.sh](https://github.com/user-attachments/files/28047855/install.sh)
+
 Note: This will ask for your sudo password to install system packages.
 
 ```bash
