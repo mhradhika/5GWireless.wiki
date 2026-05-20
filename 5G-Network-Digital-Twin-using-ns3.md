@@ -41,10 +41,10 @@ The platform is structured into five layers:
 # Run the setup script:
 Note: This will ask for your sudo password to install system packages.
 
-Bash
+```bash
 chmod +x setup.sh
 ./setup.sh
-
+```
 Access the Dashboard:
 Once the script finishes, the Digital Twin will start. Open your browser to:
 http://localhost:9095/
