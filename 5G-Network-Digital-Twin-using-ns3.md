@@ -48,7 +48,7 @@ cd 5G_Digital_Twin
 chmod +x install.sh
 ./install.sh
 ```
-On startup you will see:
+On startup you will see:  
 [1/3] Starting Real Network simulator ...  
 [2/3] Starting Digital Twin (multi-gNB, math-coherent) ...  
 [3/3] Dashboard -> http://localhost:9095/  
