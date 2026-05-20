@@ -38,17 +38,16 @@ Follow these steps to get the dashboard running:
 ### 1. Clone the Repository
 Open your terminal and download the project files :
 ```bash
-git clone [https://github.com/mhradhika/5GTrial.git]
+git clone https://github.com/mhradhika/5GTrial.git
 cd 5GTrial
+cd 5G_Digital_Twin
 ```
 
-### 2. Enter the Project Directory
-
-
-
-
-
-
+### 2. Run the Installer
+```bash
+chmod +x install.sh
+./install.sh
+```
 On startup you will see:
 [1/3] Starting Real Network simulator ...
 [2/3] Starting Digital Twin (multi-gNB, math-coherent) ...
