@@ -73,85 +73,65 @@ kill -SIGINT <pid>
 ```
 
 ---
+# 🛠️ Technical Implementation: The 5G Digital Twin Engine
 
-# Protocol & Radio Engine
+---
 
-## PCAP Capture & Packet Builders
+## 1. The Core Ideology: Two Worlds, One State
+The platform operates on the principle of **Coherent Synchronization** between two distinct simulation environments:
 
-The protocol engine generates standards-compliant binary packets for all major 5G interfaces, openable directly in Wireshark.
+* **RealisticSim (The "Real" Network):** A single-cell reference simulator that acts as the "source of truth" for 5G protocol state machines (NAS, RRC). It manages the actual lifecycle of every UE, from initial cell search to PDU session establishment.
+* **TwinSim (The Digital Twin):** A multi-gNB environment that mirrors the real network's state but applies complex multi-cell physics. It handles interference from neighboring cells, handovers, and beamforming gains.
 
-**Seven PCAP interfaces:**
+The two are kept in sync via a shared **State Bus**, ensuring that if a UE's signal drops in the Digital Twin due to distance, the Protocol Engine in the Real Sim correctly triggers a retransmission or handover.
 
-| Interface | Description |
-|---|---|
-| `uu_radio` | Uu radio — PHY DCI, MAC PDU, RLC, PDCP, RRC |
-| `n2_ngap` | N2 — gNB to AMF NGAP messages over SCTP (port 38412) |
-| `n3_gtpu` | N3 — gNB to UPF GTP-U user-plane tunnel (UDP port 2152) |
-| `f1_du_cu` | F1 — DU to CU F1AP messages (UDP port 38472) |
-| `sba_http2` | SBA — NF-to-NF HTTP/2 (nudm, nsmf, namf, nwdaf) |
-| `coap_mmtc` | CoAP — mMTC IoT sensor data |
-| `icmp_ctrl` | ICMP ping and ARP — UE connectivity checks |
+---
 
-**Packet builders implemented:** Ethernet (L2), IPv4 (L3), UDP/SCTP (L4), GTP-U tunnel, 5G NAS (11 message types), NGAP (14 procedures), RRC (14 message types), PDCP (18-bit SN, HMAC-SHA256 MAC-I), RLC AM, MAC PDU, PHY DCI, F1AP (8 procedures), HTTP/2 (10 frame types), CoAP, ICMP, ARP.
+## 2. The Physics Pipeline (PHY & Radio)
+The simulation calculates throughput using the **3GPP TR 38.901 UMi (Urban Micro)** model.
 
-**Event sequences generated per procedure:**
-- **NAS Registration:** RRC Setup Request → NAS Registration Request → NGAP Initial UE Message
-- **Authentication:** NAS Auth Request/Response → NGAP UL NAS Transport → SBA nudm-ueau
-- **RRC Setup:** RRC Setup/Complete → Security Mode Command/Complete → F1AP DL RRC Transfer
-- **PDU Session:** NAS PDU Est. Req/Resp → NGAP PDU Session Setup → GTP-U tunnel → ARP → SBA nsmf
-- **Data plane:** Per-tick GTP-U user-plane records per active UE (eMBB/URLLC/mMTC traffic)
-- **Handover:** NGAP Handover Required/Request/Notify → RRC Reconfiguration
+### **A. Path Loss & Shadowing**
+The engine calculates the signal decay between a gNB and a UE using a dual-slope model:
+* **Line-of-Sight (LOS):** Used when the UE has a clear path.
+* **Non-Line-of-Sight (NLOS):** Applied when urban obstacles interfere, significantly increasing the path loss.
+* **Shadowing:** An $AR(1)$ log-normal process simulates the effect of a UE moving behind a building, adding "temporal memory" to signal fluctuations.
 
-## PHY / AMC / Propagation Models
+### **B. The SINR Calculation**
+The **Signal-to-Interference-plus-Noise Ratio (SINR)** is the heartbeat of the simulation:
 
-The PHY engine implements the full 3GPP TR 38.901 UMi Street Canyon channel model chain.
+$$SINR = \frac{P_{rx} \cdot G_{ant}}{N + I_{inter} + I_{intra}}$$
 
-**Path loss (3GPP TR 38.901 Table 7.4.1-1):**
-- LOS (dual-slope): `PL = 32.4 + 21·log10(d3D) + 20·log10(fc)` below breakpoint; steeper slope above
-- NLoS: `PL = max(PL_LOS, 35.3·log10(d3D) + 22.4 + 21.3·log10(fc) - 0.3·(hUT - 1.5))`
-- LOS probability: `P_LOS = min(18/d, 1.0) · (1 - exp(-d/36)) + exp(-d/36)`
+* **$G_{ant}$**: Includes **64-antenna beamforming gain** (up to 18 dB) and **4-antenna MRC gain**.
+* **Interference ($I$)**: The TwinSim calculates the sum of signals from all other active gNBs, creating a realistic "Cell Edge" experience.
 
-**Shadow fading (AR(1) log-normal):**
-- σ = 4.0 dB (LOS), 7.82 dB (NLoS); decorrelation distance = 10 m
-- Update: `s_new = α·s_prev + √(1-α²)·σ·N(0,1)`, where `α = exp(-Δd/10)`
+---
 
-**Fast fading:** Rician (LOS, K = 9 dB) or Rayleigh (NLoS); Doppler = `v·fc/c`
+## 3. Protocol Engine & MAC Schedulers
 
-**SINR pipeline:**
-SINR = Signal / (Noise + Inter-cell interference + Intra-cell interference)
-where Signal includes path loss + 64-antenna beamforming gain (up to 18 dB) + 4-antenna MRC gain (6 dB) + shadow + fast fading.
+While the physics engine handles the "air," the Protocol Engine builds the actual packets and manages resource allocation.
 
-**CQI → MCS → TBS chain (3GPP TS 36.213):**
-- CQI 0–15 mapped to QPSK / 16QAM / 64QAM / 256QAM
-- BLER computed via logistic curve with 4 dB OLMA margin and HARQ combining gain (3 dB/round)
+| Component | Responsibility |
+| :--- | :--- |
+| **MAC Scheduler** | Decisions on which UE gets Resource Blocks (RBs) every 1ms (PF, Max CQI, or RR). |
+| **Network Slicing** | Enforces strict RB limits for **URLLC** (Low Latency) vs **eMBB** (High Bandwidth). |
+| **PcapEngine** | Builds binary-compliant frames for Wireshark (NAS, RRC, GTP-U, NGAP). |
 
-## MAC Schedulers & Latency
+### **The Lifecycle of a Packet**
+1.  **UE Move**: User drags a UE on the Dashboard.
+2.  **Physics Update**: `TwinSim` recalculates distance $\to$ Path Loss $\to$ SINR.
+3.  **Link Adaptation**: The `NsLteAmc` module maps SINR to a **CQI** (1–15).
+4.  **Resource Mapping**: The Scheduler assigns RBs based on the CQI.
+5.  **Packet Construction**: The `Protocol Engine` wraps data in PDCP/RLC/MAC headers.
+6.  **Trace Capture**: The `PcapEngine` writes the binary frame to `uu_radio.pcap`.
 
-**Three schedulers available (switchable live via dashboard):**
+---
 
-| Scheduler | Algorithm | Best For |
-|---|---|---|
-| Proportional Fair (PF) | Sort UEs by instant_rate / avg_rate; EMA α=0.1 | Fairness + efficiency (default) |
-| Round Robin (RR) | Equal RB allocation per UE | Pure fairness |
-| Max CQI | Sort by descending CQI | Maximum aggregate throughput |
+## 4. Software Architecture (ns-3 + Python)
 
-**Resource block slicing (default, per gNB):**
-- eMBB: 216 RBs (80%)
-- URLLC: 27 RBs (10%)
-- mMTC: 27 RBs (10%)
+The project utilizes a **Hybrid-Native** approach to ensure high performance without sacrificing ease of use.
 
-RB allocation is tunable per-gNB at runtime via `/tweak_rb` REST endpoint.
+* **cppyy Integration**: The system uses `cppyy` to dynamically bind Python to high-performance C++ libraries of **ns-3 (v3.46)**. This allows math to run at native speeds.
+* **Fallback Mechanism**: If ns-3 is missing, the system activates a pure-Python port of the 3GPP math, ensuring the simulation runs on any machine.
 
-**Throughput formula:**
-Tput = Qm × CR × 12 × 14 × N_layers × N_RB × OFDM_eff × HARQ_eff × PDCCH_prob × SPS / 1e6  (Mbps)
-
-**End-to-end latency model (NsLteLatencyModel):**
-
-| Component | Value |
-|---|---|
-| TTI | slot_ms × 2 (URLLC) or × 4 (eMBB/mMTC) |
-| Processing | (UE_PROC=3 + gNB_PROC=3) × slot_ms |
-| Propagation | dist_m / c × 1000 ms |
-| Core delay | 0.3 ms (URLLC), 1.0 ms (others) |
-| HARQ retransmission | BLER × 8-slot RTT |
-| Queuing | M/D/1 model; URLLC capped 1–4 ms, eMBB bounded 2–50 ms |
+> [!TIP]
+> You can observe this entire flow by downloading the `.pcap` files from the dashboard and opening them in Wireshark to see the standards-compliant 5G headers.
