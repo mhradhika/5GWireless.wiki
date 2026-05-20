@@ -24,6 +24,30 @@ The platform is structured into five layers:
 
 
 # Installation & Setup
+## Prerequisites
+* **Operating System**: Ubuntu 22.04 or later (recommended).
+* **Internet Connection**: Required to download ns-3 source files and system dependencies.
+* **Sudo Access**: Required to install networking libraries.
+
+---
+
+##  Quick Start Instructions
+
+Follow these steps to get the dashboard running:
+
+### 1. Clone the Repository
+Open your terminal and download the project files :
+```bash
+git clone [https://github.com/mhradhika/5GTrial.git]
+cd 5GTrial
+```
+
+### 2. Enter the Project Directory
+
+
+
+
+
 
 On startup you will see:
 [1/3] Starting Real Network simulator ...
