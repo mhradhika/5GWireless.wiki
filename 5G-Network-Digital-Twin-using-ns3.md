@@ -37,8 +37,6 @@ The platform is structured into five layers:
 | CMake | 3.16+ | ns3 build system |
 | Web Browser | Chrome 100+ / Firefox 100+ | Dashboard access |
 
-
-# Run the se
 [dt.py](https://github.com/user-attachments/files/28047854/dt.py)
 tup script:
 [install.sh](https://github.com/user-attachments/files/28047855/install.sh)
