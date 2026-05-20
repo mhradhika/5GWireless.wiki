@@ -71,8 +71,10 @@ sudo ldconfig
 ```
 
 ## Run the Digital Twin
+[dt.py](https://github.com/user-attachments/files/28044577/dt.py)
 
 ```bash
+
 python3 dt.py
 ```
 
