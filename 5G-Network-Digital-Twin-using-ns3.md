@@ -37,6 +37,17 @@ The platform is structured into five layers:
 | CMake | 3.16+ | ns3 build system |
 | Web Browser | Chrome 100+ / Firefox 100+ | Dashboard access |
 
+
+# Run the setup script:
+Note: This will ask for your sudo password to install system packages.
+
+Bash
+chmod +x setup.sh
+./setup.sh
+
+Access the Dashboard:
+Once the script finishes, the Digital Twin will start. Open your browser to:
+http://localhost:9095/
 ## Install Dependencies & ns-3.46
 
 **Step 1 — System packages:**
