@@ -12,16 +12,6 @@ A real-time, physics-accurate simulation platform that mirrors live 5G network b
 <img width="571" height="231" alt="Untitled Diagram drawio(3)" src="https://github.com/user-attachments/assets/bf45f94a-fe01-47b9-8677-2ec266d2471d" />
 
 
-The platform is structured into five layers:
-
-| Layer | Components | Responsibility |
-|---|---|---|
-| ns3 Binding Layer | cppyy, _Ns3UmiLossModel | Loads native ns3 C++ libraries; provides Python fallback models |
-| Protocol Engine | PcapEngine, Packet builders | Builds standards-compliant binary frames; writes PCAP captures |
-| PHY / Radio Engine | NsLteAmc, NsThreeGppUmi, NsLteSpectrumPhy | 3GPP TR 38.901 channel math — SINR, CQI, MCS, TBS, latency |
-| Simulation Engine | RealisticSim, TwinSim, UE, GNB, NAS state machine | Runs real and twin simulations; manages UE lifecycle and handovers |
-| 5G Core NFs | NWDAF, NEF, NearRTRIC, UPFMonitor, SBABus | Core analytics, exposure, RIC E2 telemetry, UPF monitoring |
-
 
 # Installation & Setup
 ## Prerequisites
@@ -58,6 +48,15 @@ The dashboard will look like this
 <img width="2500" height="750" alt="image" src="https://github.com/user-attachments/assets/65ee8f9c-980e-4b17-b464-b88e3fad82e9" />
 
 
+
+
+### 3. To Run the twin after the cloning 
+```bash
+cd 5GTrial
+cd 5G_Digital_Twin
+python3 dt.py
+```
+
 **PCAP captures** are saved to `./pcap/` and can be downloaded via the dashboard or REST API:
 ```bash
 curl -O http://localhost:9095/download_pcap?iface=uu_radio
@@ -76,6 +75,14 @@ kill -SIGINT <pid>
 # Technical Doc: The 5G Digital Twin Engine
 
 ---
+
+
+
+
+The platform is structured into five layers:
+
+<img width="683" height="566" alt="Untitled Diagram drawio(10)" src="https://github.com/user-attachments/assets/ffeb8351-1dee-4d87-bdd4-8109b071b4ad" />
+<img width="782" height="703" alt="Untitled Diagram drawio(8)" src="https://github.com/user-attachments/assets/9db93e08-2be6-4e5b-b04f-8265dc3eaa32" />
 
 ## 1. The Core Ideology: Two Worlds, One State
 The platform operates on the principle of **Coherent Synchronization** between two distinct simulation environments:
