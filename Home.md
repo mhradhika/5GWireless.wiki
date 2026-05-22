@@ -23,4 +23,5 @@ Contributions & Acknowledgment
 2. srs-5GNSA - for Dynamic Security Architecture for 5G OpenRAN - Joel Renjith, Aryan Gupta, Aditya Arakere, Aditya Venkatesh (BTech Capstone)
 3. Free5GC and UERANSIM setup - Shashank DL & Sathvik Srikanth (BTech Research Interns)
 4. Integrated RAN‐Core Slicing Framework for End‐to‐End QoS in 5G Standalone Networks - J Thanish Vishal (MTech Capstone)
-5. Zero Trust Architecture for Securing Smart IoT Devices in 5G Networks - Prathik Raj (MTech Capstone)
+5. Zero Trust Architecture for Securing Smart IoT Devices in 5G Networks - Prathik Raj (MTech Capstone)  
+6. 5G Network Digital Twin - Yashas Vasishta & Vishwas N A (BTech Research Interns)
