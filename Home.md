@@ -6,7 +6,7 @@ There are different implementations of the 5GC and RAN
 2. [OpenAirInterface](https://github.com/mhradhika/5GTrial/wiki/2.OpenAirInterface)
 3. [srs-5GNSA](https://github.com/mhradhika/5GTrial/wiki/srs%E2%80%905G%E2%80%90NSA)
 4. [Free5GC and UERANSIM](https://github.com/mhradhika/5GTrial/wiki/4.Free5gc-and-UERANSIM)
-5. [Open5GS Core with srsRAN ZMQ Multi-Host Setup](https://github.com/mhradhika/5GTrial/wiki/5.Open5GS%E2%80%90srsRAN%E2%80%90ZMQ%E2%80%90MultiHost.md)
+5. [Open5GS Core with srsRAN ZMQ Multi-Host Setup](https://github.com/mhradhika/5GTrial/wiki/5.Open5GS%E2%80%90srsRAN%E2%80%90ZMQ%E2%80%90MultiHost)
 6. [Integrated RAN‐Core Slicing Framework for End‐to‐End QoS in 5G Standalone Networks](https://github.com/mhradhika/5GTrial/wiki/%F0%9F%8C%90-Integrated-RAN%E2%80%90Core-Slicing-Framework-for-End%E2%80%90to%E2%80%90End-QoS-in-5G-Standalone-Networks)
 7. [Zero Trust Architecture for Securing Smart IoT Devices in 5G Networks](https://github.com/mhradhika/5GTrial/wiki/%F0%9F%94%90-Zero-Trust-Architecture-for-Securing-Smart-IoT-Devices-in-5G-Networks)
 8. [5G Network Digital Twin using ns3](https://github.com/mhradhika/5GTrial/wiki/5G-Network-Digital-Twin-using-ns3)
