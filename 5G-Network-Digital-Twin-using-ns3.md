@@ -22,8 +22,10 @@ A real-time, physics-accurate simulation platform that mirrors live 5G network b
 ---
 
 ##  Quick Start Instructions
-<video src="https://github.com/mhradhika/5GTrial/raw/main/5G_Digital_Twin/GIT_VIDEO.mp4" muted autoplay loop style="max-width: 100%;">
+<video src="PASTE_YOUR_LINK_HERE" controls="controls" style="max-width: 100%;">
+  Your browser does not support the video tag.
 </video>
+
 Follow these steps to get the dashboard running:
 
 ### 1. Clone the Repository
