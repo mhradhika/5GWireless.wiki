@@ -22,7 +22,7 @@ A real-time, physics-accurate simulation platform that mirrors live 5G network b
 ---
 
 ##  Quick Start Instructions
-<video src="PASTE_YOUR_LINK_HERE" controls="controls" style="max-width: 100%;">
+<video src="https://github.com/user-attachments/assets/f8bad5d2-0e23-4876-a46a-2a055a76bd18" controls="controls" style="max-width: 100%;">
   Your browser does not support the video tag.
 </video>
 
