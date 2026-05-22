@@ -23,7 +23,7 @@ A real-time, physics-accurate simulation platform that mirrors live 5G network b
 
 ##  Quick Start Instructions
 
-[See the installation setup video here :](https://github.com/user-attachments/assets/f8bad5d2-0e23-4876-a46a-2a055a76bd18)  
+[See the installation setup video here :](https://github.com/user-attachments/assets/5c29ebb9-1efd-4f6c-8a15-cc4a867ccafd)  
 Follow these steps to get the dashboard running:
 
 ### 1. Clone the Repository
