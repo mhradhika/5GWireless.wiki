@@ -14,12 +14,8 @@ A real-time, physics-accurate simulation platform that mirrors live 5G network b
 
 
 # Installation & Setup
-## Prerequisites
-* **Operating System**: Ubuntu 22.04 or later (recommended).
-* **Internet Connection**: Required to download ns-3 source files and system dependencies.
-* **Sudo Access**: Required to install networking libraries.
 
----
+
 <img width="767" height="333" alt="image" src="https://github.com/user-attachments/assets/e98a618e-3da4-427b-bc98-5b4bd74c18d6" />
 
 
