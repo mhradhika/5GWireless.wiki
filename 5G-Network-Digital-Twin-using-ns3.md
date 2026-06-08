@@ -69,4 +69,3 @@ curl -O http://localhost:9095/download_pcap?iface=n2_ngap
 # Ctrl+C in terminal, or:
 kill -SIGINT <pid>
 ```
-### Refer this link to know more about the project : https://github.com/mhradhika/5GWireless/blob/main/5G_Digital_Twin/Technical-Doc.md
